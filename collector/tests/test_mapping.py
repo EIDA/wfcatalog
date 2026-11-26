@@ -4,9 +4,11 @@ Tests for src/mapping.py: ObsPy metadata dictionary to MongoDB document.
 The expected documents in tests/expected/mapped_documents.json were produced
 from the frozen ObsPy output in bundled_archive_output.txt by the collector
 before the mapping code was moved into its own module. "created" is masked
-because it is the current time.
+because it is the current time, and "collector" because it is the installed
+collector version, which changes with every release.
 """
 
+import importlib.metadata
 import json
 from collections import OrderedDict
 from pathlib import Path
@@ -48,6 +50,8 @@ def test_mapped_documents_are_unchanged(monkeypatch):
         segs = [mapping.getDatabaseKeyMapContinuous(s, "STREAMID") for s in doc["daily"]["c_segments"]]
         for m in [daily] + hourly:
             m["created"] = "MASKED"
+            assert m["collector"] == importlib.metadata.version("wfcatalog-collector")
+            m["collector"] = "MASKED"
         actual.append({"daily": daily, "hourly": hourly, "c_segments": segs})
     actual.sort(key=lambda x: x["daily"]["fileId"])
 
