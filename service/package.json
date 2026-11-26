@@ -1,6 +1,6 @@
 {
   "name": "EIDA-NG-WFCatalog",
-  "version": "1.3.0",
+  "version": "1.0.4",
   "description": "NodeJS front end implementation of the EIDA-NG WFCatalog Service",
   "main": "cluster.js",
   "dependencies": {
